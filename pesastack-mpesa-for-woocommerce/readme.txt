@@ -1,62 +1,60 @@
 ﻿=== PesaStack M-PESA for WooCommerce ===
 Contributors: pesastack
-Plugin Name: Woocommerce M-Pesa Plugin by Pesastack
-Tags: mobile, money, m-pesa, mpesa, woocommerce, daraja, safaricom, stk-push, pesastack
-Author: Pesastack
-Author URI: https://pesastack.com/
+Tags: mpesa, woocommerce, lipa na mpesa, stk push, kenya
 Requires at least: 5.8
-Tested up to: 6.9
+Tested up to: 6.7
 Requires PHP: 7.4
-WC requires at least: 3.0
-WC tested up to: 9.3
 Stable tag: 2.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
+Accept Lipa Na M-PESA STK Push payments on WooCommerce in Kenya with 0% platform commission, instant Daraja callback verification, Paybill & Buy Goods Till support.
+
 == Description ==
 
-Enable seamless Lipa Na M-PESA mobile payments on your WooCommerce store using Safaricom's Daraja STK Push API.
+**PesaStack M-PESA for WooCommerce** is a fast, lightweight **WooCommerce M-PESA payment gateway for Kenya** that lets your store accept **Lipa Na M-PESA STK Push** payments directly into your **Safaricom Paybill** or **Buy Goods Till** — with **0% platform fees**.
 
-When a customer checks out using M-PESA, an instant payment prompt appears on their phone. Once they enter their M-PESA PIN, the payment is securely confirmed via real-time Daraja webhook callbacks, the order is automatically marked as paid, and the customer is redirected to the official order confirmation page.
+Unlike third-party aggregators that hold your funds or charge 2%–3.5% per transaction, payments settle straight from Safaricom Daraja 2.0 into your own M-PESA Till or Paybill.
 
-### Features
-* **Instant Lipa Na M-PESA STK Push**: Prompts customer directly on their mobile phone.
-* **Automated Webhook Callbacks**: Confirms orders in real-time as soon as the PIN is entered.
-* **Automatic Status Polling**: Customers don't need to refresh; payment verification happens automatically.
-* **Modern WooCommerce & HPOS Compatible**: Fully compatible with WooCommerce High Performance Order Storage (HPOS).
-* **Secure & Parameterized**: Cleanly authenticated API calls and prepared SQL statements with CSRF nonce verification.
+= Key Features =
 
-== Pro Version Features ==
+* **Instant Lipa Na M-PESA STK Push:** Customers enter their Safaricom phone number (`07XX` or `01XX`) at checkout and receive an immediate M-PESA PIN prompt on their phone.
+* **Paybill & Buy Goods Till Support:** Supports both `CustomerPayBillOnline` (Paybill) and `CustomerBuyGoodsOnline` (Buy Goods Till / Store Number).
+* **Real-Time Order Confirmation:** Automatic Safaricom Daraja webhook callback verification plus active STK Query fallback automatically marks WooCommerce orders as Paid and records the M-PESA Receipt Number.
+* **HPOS Compatible:** Fully compatible with WooCommerce High-Performance Order Storage (Custom Order Tables).
+* **0% Platform Commission:** Keep 100% of your WooCommerce sales revenue.
+* **Sandbox & Live Modes:** Test safely with Safaricom Daraja Sandbox credentials before going live.
 
-Need deep financial insights and business tracking? **M-PESA Pro** adds:
-* **Finance & Analytics Dashboard**: Built-in administration panel with gross/net volume, approved transactions, and customer metrics.
-* **Interactive SVG Revenue Chart**: Visual daily volume trend chart for the past 12 days.
-* **Live Transactions Explorer**: Search by Customer Name, Order #, Receipt, or Phone Number with status filters.
-* **Channel Volume Breakdown**: Real-time sales breakdown across STK Push, Paybill, and Till.
-* **Accounting CSV Export**: One-click download of all transaction details.
+= Looking for Finance Analytics, Revenue Charts & CSV Exports? =
+
+Upgrade to **PesaStack M-PESA PRO** at [pesastack.co.ke](https://pesastack.co.ke/checkout) for an integrated WooCommerce M-PESA Finance & Analytics dashboard, live search/filtering, and one-click CSV financial reports.
 
 == Installation ==
 
-1. Upload the `woo-m-pesa-payment-gateway` folder to your `/wp-content/plugins/` directory, or install the zip file via Plugins > Add New > Upload Plugin.
-2. Activate the plugin through the 'Plugins' menu in WordPress.
-3. In WordPress Admin, navigate to **WooCommerce > Settings > Payments > M-PESA** (or click Manage).
-4. Enter your Safaricom Daraja API credentials (Consumer Key, Consumer Secret, Business Shortcode, Passkey, and Endpoints).
-5. Save changes. Your store is now ready to accept Lipa Na M-PESA payments!
+1. Upload the `pesastack-mpesa-for-woocommerce` folder to `/wp-content/plugins/` or install the `.zip` file via **Plugins → Add New → Upload Plugin**.
+2. Activate **PesaStack M-PESA for WooCommerce**.
+3. Go to **WooCommerce → Settings → Payments → M-PESA**.
+4. Enter your Safaricom Daraja **Consumer Key**, **Consumer Secret**, **Business Shortcode**, and **Lipa Na M-PESA Online Passkey**.
+5. Select Paybill or Buy Goods Till and save changes.
 
 == Frequently Asked Questions ==
 
-= How does the customer pay? =
-The customer enters their phone number and clicks "Pay with M-PESA". A prompt appears immediately on their handset requesting their M-PESA PIN. Once entered, the funds are deducted and the order is confirmed automatically.
+= Does this plugin work with both M-PESA Paybill and Buy Goods Till? =
+Yes. You can choose **Paybill (`CustomerPayBillOnline`)** or **Buy Goods Till (`CustomerBuyGoodsOnline`)** in the gateway settings, including an optional Till Number field when your Till differs from your Head Office Store Number.
 
-= What happens if the customer cancels the prompt on their phone? =
-The gateway detects the cancellation via the Safaricom callback, records the status as declined, and prompts the user on screen to try again.
+= Does PesaStack charge a transaction fee? =
+No. PesaStack charges 0% commission on your WooCommerce transactions. Only standard Safaricom M-PESA tariffs apply.
+
+= Is it compatible with WooCommerce HPOS? =
+Yes. HPOS (`custom_order_tables`) compatibility is declared and tested on WooCommerce 9.x/10.x.
 
 == Changelog ==
 
+= 2.4.1 =
+* Added Paybill (`CustomerPayBillOnline`) and Buy Goods Till (`CustomerBuyGoodsOnline`) selector plus optional Till Number (`PartyB`).
+* Improved WooCommerce hook initialization order (`plugins_loaded` + `init` + `woocommerce_payment_gateways`).
+* Fixed PHP 8.2 dynamic property deprecations and updated timezone-safe `gmdate()` timestamps.
+* Updated WordPress.org compliance headers and text domain (`pesastack-mpesa-for-woocommerce`).
+
 = 2.0.0 =
-* Fixed missing webhook callback handler preventing order confirmation.
-* Added `$order->payment_complete()` with M-Pesa receipt recording.
-* Added automated real-time status polling on checkout/pay page with instant Thank You page redirect.
-* Removed paywall restriction and fixed premature redirects.
-* Added full HPOS (High Performance Order Storage) compatibility and fixed deprecated WooCommerce properties.
-* Fixed SQL injection and removed PHP `$_SESSION` dependency.
+* Initial public release with Lipa Na M-PESA STK Push, callback handler, and STK Query fallback.
