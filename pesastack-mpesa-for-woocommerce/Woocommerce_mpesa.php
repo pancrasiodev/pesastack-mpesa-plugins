@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Plugin Name: PesaStack M-PESA for WooCommerce
  * Plugin URI: https://pesastack.co.ke/woocommerce-mpesa-plugin
@@ -6,7 +6,7 @@
  * Version: 2.4.1
  * Author: PesaStack
  * Author URI: https://pesastack.co.ke/
- * Text Domain: pesastack-mpesa-for-woocommerce
+ * Text Domain: pesastack-m-pesa-for-woocommerce
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * WC requires at least: 3.0
@@ -138,8 +138,8 @@ function woompesa_payment_gateway_init() {
             $this->id                 = 'mpesa';
             $this->icon               = plugin_dir_url(__FILE__) . 'logo.jpg';
             $this->has_fields         = false;
-            $this->method_title       = __('M-PESA', 'pesastack-mpesa-for-woocommerce');
-            $this->method_description = __('Enable customers to make fast mobile payments via Safaricom Lipa Na M-PESA STK Push.', 'pesastack-mpesa-for-woocommerce');
+            $this->method_title       = __('M-PESA', 'pesastack-m-pesa-for-woocommerce');
+            $this->method_description = __('Enable customers to make fast mobile payments via Safaricom Lipa Na M-PESA STK Push.', 'pesastack-m-pesa-for-woocommerce');
 
             $this->init_form_fields();
             $this->init_settings();
@@ -156,88 +156,88 @@ function woompesa_payment_gateway_init() {
         public function init_form_fields() {
             $this->form_fields = array(
                 'enabled' => array(
-                    'title'   => __('Enable/Disable', 'pesastack-mpesa-for-woocommerce'),
+                    'title'   => __('Enable/Disable', 'pesastack-m-pesa-for-woocommerce'),
                     'type'    => 'checkbox',
-                    'label'   => __('Enable M-PESA Payments Gateway', 'pesastack-mpesa-for-woocommerce'),
+                    'label'   => __('Enable M-PESA Payments Gateway', 'pesastack-m-pesa-for-woocommerce'),
                     'default' => 'yes'
                 ),
                 'title' => array(
-                    'title'       => __('Title', 'pesastack-mpesa-for-woocommerce'),
+                    'title'       => __('Title', 'pesastack-m-pesa-for-woocommerce'),
                     'type'        => 'text',
-                    'description' => __('Payment method title visible to customers on checkout.', 'pesastack-mpesa-for-woocommerce'),
-                    'default'     => __('M-PESA', 'pesastack-mpesa-for-woocommerce'),
+                    'description' => __('Payment method title visible to customers on checkout.', 'pesastack-m-pesa-for-woocommerce'),
+                    'default'     => __('M-PESA', 'pesastack-m-pesa-for-woocommerce'),
                     'desc_tip'    => true,
                 ),
                 'description' => array(
-                    'title'       => __('Description', 'pesastack-mpesa-for-woocommerce'),
+                    'title'       => __('Description', 'pesastack-m-pesa-for-woocommerce'),
                     'type'        => 'textarea',
-                    'description' => __('Payment method description displayed during checkout.', 'pesastack-mpesa-for-woocommerce'),
-                    'default'     => __('Place order and pay instantly using Safaricom Lipa Na M-PESA.', 'pesastack-mpesa-for-woocommerce'),
+                    'description' => __('Payment method description displayed during checkout.', 'pesastack-m-pesa-for-woocommerce'),
+                    'default'     => __('Place order and pay instantly using Safaricom Lipa Na M-PESA.', 'pesastack-m-pesa-for-woocommerce'),
                     'desc_tip'    => true,
                 ),
                 'instructions' => array(
-                    'title'       => __('Instructions', 'pesastack-mpesa-for-woocommerce'),
+                    'title'       => __('Instructions', 'pesastack-m-pesa-for-woocommerce'),
                     'type'        => 'textarea',
-                    'description' => __('Instructions shown on receipt and emails.', 'pesastack-mpesa-for-woocommerce'),
-                    'default'     => __('Enter your M-PESA PIN on the prompt sent to your phone to confirm payment.', 'pesastack-mpesa-for-woocommerce'),
+                    'description' => __('Instructions shown on receipt and emails.', 'pesastack-m-pesa-for-woocommerce'),
+                    'default'     => __('Enter your M-PESA PIN on the prompt sent to your phone to confirm payment.', 'pesastack-m-pesa-for-woocommerce'),
                     'desc_tip'    => true,
                 ),
                 'mer' => array(
-                    'title'       => __('Merchant / Business Name', 'pesastack-mpesa-for-woocommerce'),
-                    'description' => __('Business name displayed on M-Pesa receipt.', 'pesastack-mpesa-for-woocommerce'),
+                    'title'       => __('Merchant / Business Name', 'pesastack-m-pesa-for-woocommerce'),
+                    'description' => __('Business name displayed on M-Pesa receipt.', 'pesastack-m-pesa-for-woocommerce'),
                     'type'        => 'text',
                     'default'     => get_bloginfo('name'),
                     'desc_tip'    => true,
                 ),
                 'credentials_endpoint' => array(
-                    'title'       => __('Credentials Endpoint', 'pesastack-mpesa-for-woocommerce'),
-                    'description' => __('OAuth token endpoint (Sandbox: https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials | Production: https://api.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials)', 'pesastack-mpesa-for-woocommerce'),
+                    'title'       => __('Credentials Endpoint', 'pesastack-m-pesa-for-woocommerce'),
+                    'description' => __('OAuth token endpoint (Sandbox: https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials | Production: https://api.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials)', 'pesastack-m-pesa-for-woocommerce'),
                     'default'     => 'https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials',
                     'type'        => 'text',
                 ),
                 'payments_endpoint' => array(
-                    'title'       => __('Payments Endpoint (STK Push)', 'pesastack-mpesa-for-woocommerce'),
-                    'description' => __('STK push process endpoint (Sandbox: https://sandbox.safaricom.co.ke/mpesa/stkpush/v1/processrequest | Production: https://api.safaricom.co.ke/mpesa/stkpush/v1/processrequest)', 'pesastack-mpesa-for-woocommerce'),
+                    'title'       => __('Payments Endpoint (STK Push)', 'pesastack-m-pesa-for-woocommerce'),
+                    'description' => __('STK push process endpoint (Sandbox: https://sandbox.safaricom.co.ke/mpesa/stkpush/v1/processrequest | Production: https://api.safaricom.co.ke/mpesa/stkpush/v1/processrequest)', 'pesastack-m-pesa-for-woocommerce'),
                     'default'     => 'https://sandbox.safaricom.co.ke/mpesa/stkpush/v1/processrequest',
                     'type'        => 'text',
                 ),
                 'shortcode' => array(
-                    'title'       => __('Business Shortcode (Paybill or Store Number)', 'pesastack-mpesa-for-woocommerce'),
-                    'description' => __('Your Safaricom Paybill or Head Office Store Number.', 'pesastack-mpesa-for-woocommerce'),
+                    'title'       => __('Business Shortcode (Paybill or Store Number)', 'pesastack-m-pesa-for-woocommerce'),
+                    'description' => __('Your Safaricom Paybill or Head Office Store Number.', 'pesastack-m-pesa-for-woocommerce'),
                     'default'     => '',
                     'type'        => 'text',
                 ),
                 'transaction_type' => array(
-                    'title'       => __('Transaction Type', 'pesastack-mpesa-for-woocommerce'),
-                    'description' => __('Select Paybill (CustomerPayBillOnline) or Buy Goods Till (CustomerBuyGoodsOnline).', 'pesastack-mpesa-for-woocommerce'),
+                    'title'       => __('Transaction Type', 'pesastack-m-pesa-for-woocommerce'),
+                    'description' => __('Select Paybill (CustomerPayBillOnline) or Buy Goods Till (CustomerBuyGoodsOnline).', 'pesastack-m-pesa-for-woocommerce'),
                     'type'        => 'select',
                     'default'     => 'CustomerPayBillOnline',
                     'options'     => array(
-                        'CustomerPayBillOnline'  => __('Paybill (CustomerPayBillOnline)', 'pesastack-mpesa-for-woocommerce'),
-                        'CustomerBuyGoodsOnline' => __('Buy Goods Till (CustomerBuyGoodsOnline)', 'pesastack-mpesa-for-woocommerce'),
+                        'CustomerPayBillOnline'  => __('Paybill (CustomerPayBillOnline)', 'pesastack-m-pesa-for-woocommerce'),
+                        'CustomerBuyGoodsOnline' => __('Buy Goods Till (CustomerBuyGoodsOnline)', 'pesastack-m-pesa-for-woocommerce'),
                     ),
                 ),
                 'till_number' => array(
-                    'title'       => __('Buy Goods Till Number (Optional)', 'pesastack-mpesa-for-woocommerce'),
-                    'description' => __('Only needed for Buy Goods Till when your Till Number differs from your Store Shortcode. Leave blank for Paybill.', 'pesastack-mpesa-for-woocommerce'),
+                    'title'       => __('Buy Goods Till Number (Optional)', 'pesastack-m-pesa-for-woocommerce'),
+                    'description' => __('Only needed for Buy Goods Till when your Till Number differs from your Store Shortcode. Leave blank for Paybill.', 'pesastack-m-pesa-for-woocommerce'),
                     'default'     => '',
                     'type'        => 'text',
                 ),
                 'passkey' => array(
-                    'title'       => __('Lipa Na M-PESA Online Passkey', 'pesastack-mpesa-for-woocommerce'),
-                    'description' => __('Lipa Na Mpesa Online passkey from Safaricom Daraja portal.', 'pesastack-mpesa-for-woocommerce'),
+                    'title'       => __('Lipa Na M-PESA Online Passkey', 'pesastack-m-pesa-for-woocommerce'),
+                    'description' => __('Lipa Na Mpesa Online passkey from Safaricom Daraja portal.', 'pesastack-m-pesa-for-woocommerce'),
                     'default'     => '',
                     'type'        => 'password',
                 ),
                 'consumer_key' => array(
-                    'title'       => __('Consumer Key', 'pesastack-mpesa-for-woocommerce'),
-                    'description' => __('Daraja App Consumer Key.', 'pesastack-mpesa-for-woocommerce'),
+                    'title'       => __('Consumer Key', 'pesastack-m-pesa-for-woocommerce'),
+                    'description' => __('Daraja App Consumer Key.', 'pesastack-m-pesa-for-woocommerce'),
                     'default'     => '',
                     'type'        => 'password',
                 ),
                 'consumer_secret' => array(
-                    'title'       => __('Consumer Secret', 'pesastack-mpesa-for-woocommerce'),
-                    'description' => __('Daraja App Consumer Secret.', 'pesastack-mpesa-for-woocommerce'),
+                    'title'       => __('Consumer Secret', 'pesastack-m-pesa-for-woocommerce'),
+                    'description' => __('Daraja App Consumer Secret.', 'pesastack-m-pesa-for-woocommerce'),
                     'default'     => '',
                     'type'        => 'password',
                 ),
@@ -245,13 +245,13 @@ function woompesa_payment_gateway_init() {
         }
 
         public function admin_options() {
-            echo '<h3>' . __('M-PESA Payments Gateway', 'pesastack-mpesa-for-woocommerce') . '</h3>';
-            echo '<p>' . __('Fast, reliable Lipa Na M-PESA STK Push mobile payments with automated webhook callback verification.', 'pesastack-mpesa-for-woocommerce') . '</p>';
+            echo '<h3>' . esc_html__('M-PESA Payments Gateway', 'pesastack-m-pesa-for-woocommerce') . '</h3>';
+            echo '<p>' . esc_html__('Fast, reliable Lipa Na M-PESA STK Push mobile payments with automated webhook callback verification.', 'pesastack-m-pesa-for-woocommerce') . '</p>';
             
             echo '<div class="notice notice-info inline" style="padding:14px 18px; margin:16px 0; border-left:4px solid #10b981; background:#ffffff; border-radius:6px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">';
-            echo '<h4 style="margin:0 0 6px 0; font-size:14px; font-weight:700; color:#0f172a;">' . __('Looking for Live Finance & Volume Analytics?', 'pesastack-mpesa-for-woocommerce') . '</h4>';
-            echo '<p style="margin:0 0 10px 0; font-size:13px; color:#475569;">' . __('Upgrade to M-PESA Pro to get a built-in admin dashboard with revenue overview cards, interactive volume trend charts, live customer transaction filtering, and one-click CSV export.', 'pesastack-mpesa-for-woocommerce') . '</p>';
-            echo '<a href="https://pesastack.co.ke/checkout" target="_blank" class="button button-secondary" style="font-weight:600;">' . __('Upgrade to M-PESA Pro &rarr;', 'pesastack-mpesa-for-woocommerce') . '</a>';
+            echo '<h4 style="margin:0 0 6px 0; font-size:14px; font-weight:700; color:#0f172a;">' . esc_html__('Looking for Live Finance & Volume Analytics?', 'pesastack-m-pesa-for-woocommerce') . '</h4>';
+            echo '<p style="margin:0 0 10px 0; font-size:13px; color:#475569;">' . esc_html__('Upgrade to M-PESA Pro to get a built-in admin dashboard with revenue overview cards, interactive volume trend charts, live customer transaction filtering, and one-click CSV export.', 'pesastack-m-pesa-for-woocommerce') . '</p>';
+            echo '<a href="https://pesastack.co.ke/checkout" target="_blank" class="button button-secondary" style="font-weight:600;">' . esc_html__('Upgrade to M-PESA Pro', 'pesastack-m-pesa-for-woocommerce') . ' &rarr;</a>';
             echo '</div>';
 
             echo '<table class="form-table">';
@@ -266,7 +266,7 @@ function woompesa_payment_gateway_init() {
             }
 
             // Mark order as pending payment
-            $order->update_status('pending', __('Awaiting M-Pesa payment confirmation.', 'pesastack-mpesa-for-woocommerce'));
+            $order->update_status('pending', __('Awaiting M-Pesa payment confirmation.', 'pesastack-m-pesa-for-woocommerce'));
 
             // Redirect cleanly to order-pay page
             return array(
@@ -278,7 +278,7 @@ function woompesa_payment_gateway_init() {
         public function receipt_page($order_id) {
             $order = wc_get_order($order_id);
             if (!$order) {
-                echo '<p>' . __('Invalid order.', 'pesastack-mpesa-for-woocommerce') . '</p>';
+                echo '<p>' . esc_html__('Invalid order.', 'pesastack-m-pesa-for-woocommerce') . '</p>';
                 return;
             }
 
@@ -303,8 +303,8 @@ function woompesa_payment_gateway_init() {
                 </div>
 
                 <div class="mpesa-amount-row">
-                    <span class="mpesa-amount-label"><?php _e('Total Order Amount:', 'pesastack-mpesa-for-woocommerce'); ?></span>
-                    <span class="mpesa-amount-val"><?php echo wc_price($total_amount); ?></span>
+                    <span class="mpesa-amount-label"><?php esc_html_e('Total Order Amount:', 'pesastack-m-pesa-for-woocommerce'); ?></span>
+                    <span class="mpesa-amount-val"><?php echo wp_kses_post(wc_price($total_amount)); ?></span>
                 </div>
 
                 <ol class="mpesa-instructions-list">
@@ -315,7 +315,7 @@ function woompesa_payment_gateway_init() {
                 </ol>
 
                 <div class="mpesa-phone-field">
-                    <label for="mpesa_phone"><?php _e('M-PESA Phone Number:', 'pesastack-mpesa-for-woocommerce'); ?></label>
+                    <label for="mpesa_phone"><?php esc_html_e('M-PESA Phone Number:', 'pesastack-m-pesa-for-woocommerce'); ?></label>
                     <input type="text" id="mpesa_phone" value="<?php echo esc_attr($display_phone); ?>" placeholder="07XXXXXXXX or 01XXXXXXXX" />
                 </div>
 
@@ -377,19 +377,19 @@ function woompesa_request_payment() {
     $nonce = isset($_POST['nonce']) ? sanitize_text_field($_POST['nonce']) : '';
 
     if (!$order_id || !wp_verify_nonce($nonce, 'woompesa_order_' . $order_id)) {
-        wp_send_json(array("rescode" => "1", "resmsg" => __("Invalid security token or session expired. Please refresh the page.", "pesastack-mpesa-for-woocommerce")));
+        wp_send_json(array("rescode" => "1", "resmsg" => __("Invalid security token or session expired. Please refresh the page.", "pesastack-m-pesa-for-woocommerce")));
         exit;
     }
 
     $order = wc_get_order($order_id);
     if (!$order) {
-        wp_send_json(array("rescode" => "1", "resmsg" => __("Order not found.", "pesastack-mpesa-for-woocommerce")));
+        wp_send_json(array("rescode" => "1", "resmsg" => __("Order not found.", "pesastack-m-pesa-for-woocommerce")));
         exit;
     }
 
     $phone = woompesa_format_phone($phone_raw ?: $order->get_billing_phone());
     if (!$phone) {
-        wp_send_json(array("rescode" => "1", "resmsg" => __("Please enter a valid Safaricom mobile number (e.g. 07XXXXXXXX or 01XXXXXXXX).", "pesastack-mpesa-for-woocommerce")));
+        wp_send_json(array("rescode" => "1", "resmsg" => __("Please enter a valid Safaricom mobile number (e.g. 07XXXXXXXX or 01XXXXXXXX).", "pesastack-m-pesa-for-woocommerce")));
         exit;
     }
 
@@ -405,7 +405,7 @@ function woompesa_request_payment() {
     $payments_url = $settings['payments_endpoint'] ?? 'https://sandbox.safaricom.co.ke/mpesa/stkpush/v1/processrequest';
 
     if (empty($consumer_key) || empty($consumer_secret) || empty($shortcode) || empty($passkey)) {
-        wp_send_json(array("rescode" => "1", "resmsg" => __("M-Pesa Gateway is not fully configured by administrator. Please check API credentials.", "pesastack-mpesa-for-woocommerce")));
+        wp_send_json(array("rescode" => "1", "resmsg" => __("M-Pesa Gateway is not fully configured by administrator. Please check API credentials.", "pesastack-m-pesa-for-woocommerce")));
         exit;
     }
 
@@ -417,7 +417,7 @@ function woompesa_request_payment() {
     ));
 
     if (is_wp_error($token_response)) {
-        wp_send_json(array("rescode" => "1", "resmsg" => __("Failed to connect to Safaricom API: ", "pesastack-mpesa-for-woocommerce") . $token_response->get_error_message()));
+        wp_send_json(array("rescode" => "1", "resmsg" => __("Failed to connect to Safaricom API: ", "pesastack-m-pesa-for-woocommerce") . $token_response->get_error_message()));
         exit;
     }
 
@@ -425,7 +425,7 @@ function woompesa_request_payment() {
     $access_token = $token_body['access_token'] ?? null;
 
     if (!$access_token) {
-        wp_send_json(array("rescode" => "1", "resmsg" => __("Invalid Safaricom API credentials. Please verify your Consumer Key and Consumer Secret.", "pesastack-mpesa-for-woocommerce")));
+        wp_send_json(array("rescode" => "1", "resmsg" => __("Invalid Safaricom API credentials. Please verify your Consumer Key and Consumer Secret.", "pesastack-m-pesa-for-woocommerce")));
         exit;
     }
 
@@ -459,7 +459,7 @@ function woompesa_request_payment() {
     ));
 
     if (is_wp_error($stk_response)) {
-        wp_send_json(array("rescode" => "1", "resmsg" => __("Error initiating STK push: ", "pesastack-mpesa-for-woocommerce") . $stk_response->get_error_message()));
+        wp_send_json(array("rescode" => "1", "resmsg" => __("Error initiating STK push: ", "pesastack-m-pesa-for-woocommerce") . $stk_response->get_error_message()));
         exit;
     }
 
@@ -486,15 +486,16 @@ function woompesa_request_payment() {
             array('%s', '%s', '%f', '%s', '%s', '%s', '%s', '%s', '%s')
         );
 
-        $order->add_order_note(sprintf(__('M-PESA STK Push prompt sent to %s (Checkout Request ID: %s)', 'pesastack-mpesa-for-woocommerce'), $phone, $checkout_request_id));
+        /* translators: 1: Customer phone number, 2: M-PESA CheckoutRequestID */
+        $order->add_order_note(sprintf(__('M-PESA STK Push prompt sent to %1$s (Checkout Request ID: %2$s)', 'pesastack-m-pesa-for-woocommerce'), $phone, $checkout_request_id));
 
         wp_send_json(array(
             "rescode"     => "0",
-            "resmsg"      => __("Prompt sent! Please check your mobile phone and enter your M-PESA PIN.", "pesastack-mpesa-for-woocommerce"),
+            "resmsg"      => __("Prompt sent! Please check your mobile phone and enter your M-PESA PIN.", "pesastack-m-pesa-for-woocommerce"),
             "checkout_id" => $checkout_request_id
         ));
     } else {
-        $error_desc = $stk_body['errorMessage'] ?? $stk_body['ResponseDescription'] ?? __('Payment request failed. Please check details and try again.', 'pesastack-mpesa-for-woocommerce');
+        $error_desc = $stk_body['errorMessage'] ?? $stk_body['ResponseDescription'] ?? __('Payment request failed. Please check details and try again.', 'pesastack-m-pesa-for-woocommerce');
         wp_send_json(array("rescode" => "1", "resmsg" => $error_desc));
     }
     exit;
@@ -578,8 +579,9 @@ function woompesa_handle_callback() {
         // Complete WooCommerce Order
         if ($order && !$order->is_paid()) {
             $order->payment_complete($mpesa_receipt);
+            /* translators: 1: M-PESA receipt number, 2: Amount in KES, 3: Customer phone number, 4: Transaction date */
             $order->add_order_note(sprintf(
-                __('M-PESA Payment Verified! Receipt: %s | Amount: KES %s | Phone: %s | Date: %s', 'pesastack-mpesa-for-woocommerce'),
+                __('M-PESA Payment Verified! Receipt: %1$s | Amount: KES %2$s | Phone: %3$s | Date: %4$s', 'pesastack-m-pesa-for-woocommerce'),
                 $mpesa_receipt,
                 number_format($trx_amount, 2),
                 $trx_phone,
@@ -607,8 +609,9 @@ function woompesa_handle_callback() {
         }
 
         if ($order && !$order->is_paid()) {
+            /* translators: 1: Failure reason description, 2: Safaricom result code */
             $order->add_order_note(sprintf(
-                __('M-PESA payment failed or cancelled: %s (Code: %s)', 'pesastack-mpesa-for-woocommerce'),
+                __('M-PESA payment failed or cancelled: %1$s (Code: %2$s)', 'pesastack-m-pesa-for-woocommerce'),
                 $result_desc,
                 $result_code
             ));
@@ -659,7 +662,7 @@ function woompesa_scan_transactions() {
         wp_send_json(array(
             "rescode"      => 0,
             "status"       => "completed",
-            "resmsg"       => __("Payment received successfully!", "pesastack-mpesa-for-woocommerce"),
+            "resmsg"       => __("Payment received successfully!", "pesastack-m-pesa-for-woocommerce"),
             "redirect_url" => $order->get_checkout_order_received_url()
         ));
         exit;
@@ -670,7 +673,7 @@ function woompesa_scan_transactions() {
         wp_send_json(array(
             "rescode" => 1,
             "status"  => "failed",
-            "resmsg"  => $trx->resultdesc ?: __("Transaction cancelled by user or declined. Please try again.", "pesastack-mpesa-for-woocommerce")
+            "resmsg"  => $trx->resultdesc ?: __("Transaction cancelled by user or declined. Please try again.", "pesastack-m-pesa-for-woocommerce")
         ));
         exit;
     }
@@ -742,14 +745,15 @@ function woompesa_scan_transactions() {
                                 if ($order && !$order->is_paid()) {
                                     $order->payment_complete($mpesa_receipt);
                                     $order->update_meta_data('_mpesa_receipt', $mpesa_receipt);
-                                    $order->add_order_note(sprintf(__('M-PESA Payment Verified via STK Query! Receipt: %s', 'pesastack-mpesa-for-woocommerce'), $mpesa_receipt));
+                                    /* translators: %s: M-PESA receipt number */
+                                    $order->add_order_note(sprintf(__('M-PESA Payment Verified via STK Query! Receipt: %s', 'pesastack-m-pesa-for-woocommerce'), $mpesa_receipt));
                                     $order->save();
                                 }
 
                                 wp_send_json(array(
                                     "rescode"      => 0,
                                     "status"       => "completed",
-                                    "resmsg"       => __("Payment received successfully!", "pesastack-mpesa-for-woocommerce"),
+                                    "resmsg"       => __("Payment received successfully!", "pesastack-m-pesa-for-woocommerce"),
                                     "redirect_url" => $order ? $order->get_checkout_order_received_url() : home_url('/')
                                 ));
                                 exit;
@@ -765,13 +769,14 @@ function woompesa_scan_transactions() {
                                 );
 
                                 if ($order && !$order->is_paid()) {
-                                    $order->add_order_note(sprintf(__('M-PESA payment failed: %s', 'pesastack-mpesa-for-woocommerce'), $res_desc));
+                                    /* translators: %s: Failure reason description */
+                                    $order->add_order_note(sprintf(__('M-PESA payment failed: %s', 'pesastack-m-pesa-for-woocommerce'), $res_desc));
                                 }
 
                                 wp_send_json(array(
                                     "rescode" => 1,
                                     "status"  => "failed",
-                                    "resmsg"  => $res_desc ?: __("Transaction cancelled by user or declined.", "pesastack-mpesa-for-woocommerce")
+                                    "resmsg"  => $res_desc ?: __("Transaction cancelled by user or declined.", "pesastack-m-pesa-for-woocommerce")
                                 ));
                                 exit;
                             }
@@ -786,7 +791,7 @@ function woompesa_scan_transactions() {
     wp_send_json(array(
         "rescode" => 2,
         "status"  => "pending",
-        "resmsg"  => __("Waiting for PIN confirmation on phone...", "pesastack-mpesa-for-woocommerce")
+        "resmsg"  => __("Waiting for PIN confirmation on phone...", "pesastack-m-pesa-for-woocommerce")
     ));
     exit;
 }

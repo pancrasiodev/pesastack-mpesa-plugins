@@ -1,8 +1,8 @@
-=== PesaStack M-PESA for WordPress ===
+=== PesaStack M-PESA STK Push ===
 Contributors: pesastack
-Tags: mpesa, wordpress, lipa na mpesa, stk push, kenya
+Tags: mpesa, lipa na mpesa, stk push, kenya, payments
 Requires at least: 5.8
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.8.0
 License: GPLv2 or later

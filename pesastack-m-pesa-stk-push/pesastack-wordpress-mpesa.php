@@ -1,12 +1,12 @@
-﻿<?php
+<?php
 /**
- * Plugin Name: PesaStack M-PESA for WordPress
+ * Plugin Name: PesaStack M-PESA STK Push
  * Plugin URI: https://pesastack.co.ke/wordpress-mpesa-plugin
  * Description: Accept Lipa Na M-PESA STK Push mobile payments on any standard WordPress site (no WooCommerce required) via the [pesastack_mpesa] shortcode.
  * Version: 1.8.0
  * Author: PesaStack
  * Author URI: https://pesastack.co.ke/
- * Text Domain: pesastack-mpesa-for-wordpress
+ * Text Domain: pesastack-m-pesa-stk-push
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Requires at least: 5.8
@@ -92,8 +92,8 @@ function pesastack_wp_get_settings() {
  */
 add_action('admin_menu', function () {
     add_options_page(
-        __('PesaStack M-PESA Settings', 'pesastack-mpesa-for-wordpress'),
-        __('M-PESA (PesaStack)', 'pesastack-mpesa-for-wordpress'),
+        __('PesaStack M-PESA Settings', 'pesastack-m-pesa-stk-push'),
+        __('M-PESA (PesaStack)', 'pesastack-m-pesa-stk-push'),
         'manage_options',
         'pesastack-wp-mpesa',
         'pesastack_wp_render_settings_page'
@@ -127,20 +127,20 @@ function pesastack_wp_render_settings_page() {
     $callback_url = home_url('/?pesastack_wp_callback=1');
     ?>
     <div class="wrap">
-        <h1><?php esc_html_e('WordPress M-PESA Settings (PesaStack)', 'pesastack-mpesa-for-wordpress'); ?></h1>
-        <p><?php esc_html_e('Accept Lipa Na M-PESA STK Push payments on any standard WordPress page or post without WooCommerce.', 'pesastack-mpesa-for-wordpress'); ?></p>
+        <h1><?php esc_html_e('WordPress M-PESA Settings (PesaStack)', 'pesastack-m-pesa-stk-push'); ?></h1>
+        <p><?php esc_html_e('Accept Lipa Na M-PESA STK Push payments on any standard WordPress page or post without WooCommerce.', 'pesastack-m-pesa-stk-push'); ?></p>
 
         <div class="notice notice-info inline" style="padding:14px 18px; margin:16px 0; border-left:4px solid #10b981; background:#ffffff;">
-            <h4 style="margin:0 0 6px 0;"><?php esc_html_e('Want Full Transaction Analytics, CSV Exports & Email Receipts?', 'pesastack-mpesa-for-wordpress'); ?></h4>
-            <p style="margin:0 0 8px 0;"><?php esc_html_e('Upgrade to WordPress M-PESA PRO by PesaStack for an admin Finance Dashboard, CSV export, automatic thank-you redirects, and instant email payment receipts.', 'pesastack-mpesa-for-wordpress'); ?></p>
-            <a href="https://pesastack.co.ke/checkout" target="_blank" class="button button-secondary"><?php esc_html_e('Upgrade to WordPress M-PESA Pro â†’', 'pesastack-mpesa-for-wordpress'); ?></a>
+            <h4 style="margin:0 0 6px 0;"><?php esc_html_e('Want Full Transaction Analytics, CSV Exports & Email Receipts?', 'pesastack-m-pesa-stk-push'); ?></h4>
+            <p style="margin:0 0 8px 0;"><?php esc_html_e('Upgrade to WordPress M-PESA PRO by PesaStack for an admin Finance Dashboard, CSV export, automatic thank-you redirects, and instant email payment receipts.', 'pesastack-m-pesa-stk-push'); ?></p>
+            <a href="https://pesastack.co.ke/checkout" target="_blank" class="button button-secondary"><?php esc_html_e('Upgrade to WordPress M-PESA Pro â†’', 'pesastack-m-pesa-stk-push'); ?></a>
         </div>
 
         <form method="post" action="options.php">
             <?php settings_fields('pesastack_wp_mpesa_group'); ?>
             <table class="form-table" role="presentation">
                 <tr>
-                    <th scope="row"><?php esc_html_e('Environment', 'pesastack-mpesa-for-wordpress'); ?></th>
+                    <th scope="row"><?php esc_html_e('Environment', 'pesastack-m-pesa-stk-push'); ?></th>
                     <td>
                         <select name="<?php echo esc_attr(PESASTACK_WP_OPTION_KEY); ?>[environment]">
                             <option value="sandbox" <?php selected($s['environment'], 'sandbox'); ?>>Sandbox (Testing)</option>
@@ -149,11 +149,11 @@ function pesastack_wp_render_settings_page() {
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row"><?php esc_html_e('Merchant / Business Name', 'pesastack-mpesa-for-wordpress'); ?></th>
+                    <th scope="row"><?php esc_html_e('Merchant / Business Name', 'pesastack-m-pesa-stk-push'); ?></th>
                     <td><input type="text" class="regular-text" name="<?php echo esc_attr(PESASTACK_WP_OPTION_KEY); ?>[merchant_name]" value="<?php echo esc_attr($s['merchant_name']); ?>" /></td>
                 </tr>
                 <tr>
-                    <th scope="row"><?php esc_html_e('Transaction Type', 'pesastack-mpesa-for-wordpress'); ?></th>
+                    <th scope="row"><?php esc_html_e('Transaction Type', 'pesastack-m-pesa-stk-push'); ?></th>
                     <td>
                         <select name="<?php echo esc_attr(PESASTACK_WP_OPTION_KEY); ?>[transaction_type]">
                             <option value="CustomerPayBillOnline" <?php selected($s['transaction_type'], 'CustomerPayBillOnline'); ?>>Paybill (CustomerPayBillOnline)</option>
@@ -162,39 +162,39 @@ function pesastack_wp_render_settings_page() {
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row"><?php esc_html_e('Business Shortcode (Paybill or Store No.)', 'pesastack-mpesa-for-wordpress'); ?></th>
+                    <th scope="row"><?php esc_html_e('Business Shortcode (Paybill or Store No.)', 'pesastack-m-pesa-stk-push'); ?></th>
                     <td><input type="text" class="regular-text" name="<?php echo esc_attr(PESASTACK_WP_OPTION_KEY); ?>[shortcode]" value="<?php echo esc_attr($s['shortcode']); ?>" placeholder="e.g. 174379" /></td>
                 </tr>
                 <tr>
-                    <th scope="row"><?php esc_html_e('Buy Goods Till Number (Optional)', 'pesastack-mpesa-for-wordpress'); ?></th>
+                    <th scope="row"><?php esc_html_e('Buy Goods Till Number (Optional)', 'pesastack-m-pesa-stk-push'); ?></th>
                     <td>
                         <input type="text" class="regular-text" name="<?php echo esc_attr(PESASTACK_WP_OPTION_KEY); ?>[till_number]" value="<?php echo esc_attr($s['till_number']); ?>" />
-                        <p class="description"><?php esc_html_e('Only required if using Buy Goods Till and your Till Number differs from your Store Shortcode.', 'pesastack-mpesa-for-wordpress'); ?></p>
+                        <p class="description"><?php esc_html_e('Only required if using Buy Goods Till and your Till Number differs from your Store Shortcode.', 'pesastack-m-pesa-stk-push'); ?></p>
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row"><?php esc_html_e('Lipa Na M-PESA Passkey', 'pesastack-mpesa-for-wordpress'); ?></th>
+                    <th scope="row"><?php esc_html_e('Lipa Na M-PESA Passkey', 'pesastack-m-pesa-stk-push'); ?></th>
                     <td><input type="password" class="regular-text" name="<?php echo esc_attr(PESASTACK_WP_OPTION_KEY); ?>[passkey]" value="<?php echo esc_attr($s['passkey']); ?>" /></td>
                 </tr>
                 <tr>
-                    <th scope="row"><?php esc_html_e('Daraja Consumer Key', 'pesastack-mpesa-for-wordpress'); ?></th>
+                    <th scope="row"><?php esc_html_e('Daraja Consumer Key', 'pesastack-m-pesa-stk-push'); ?></th>
                     <td><input type="password" class="regular-text" name="<?php echo esc_attr(PESASTACK_WP_OPTION_KEY); ?>[consumer_key]" value="<?php echo esc_attr($s['consumer_key']); ?>" /></td>
                 </tr>
                 <tr>
-                    <th scope="row"><?php esc_html_e('Daraja Consumer Secret', 'pesastack-mpesa-for-wordpress'); ?></th>
+                    <th scope="row"><?php esc_html_e('Daraja Consumer Secret', 'pesastack-m-pesa-stk-push'); ?></th>
                     <td><input type="password" class="regular-text" name="<?php echo esc_attr(PESASTACK_WP_OPTION_KEY); ?>[consumer_secret]" value="<?php echo esc_attr($s['consumer_secret']); ?>" /></td>
                 </tr>
                 <tr>
-                    <th scope="row"><?php esc_html_e('Callback URL (Read-Only)', 'pesastack-mpesa-for-wordpress'); ?></th>
+                    <th scope="row"><?php esc_html_e('Callback URL (Read-Only)', 'pesastack-m-pesa-stk-push'); ?></th>
                     <td><code><?php echo esc_html($callback_url); ?></code></td>
                 </tr>
             </table>
-            <?php submit_button(__('Save M-PESA Settings', 'pesastack-mpesa-for-wordpress')); ?>
+            <?php submit_button(__('Save M-PESA Settings', 'pesastack-m-pesa-stk-push')); ?>
         </form>
 
         <hr />
-        <h2><?php esc_html_e('Shortcode Usage', 'pesastack-mpesa-for-wordpress'); ?></h2>
-        <p><?php esc_html_e('Paste this shortcode into any WordPress Page, Post, or Elementor/Gutenberg Shortcode block:', 'pesastack-mpesa-for-wordpress'); ?></p>
+        <h2><?php esc_html_e('Shortcode Usage', 'pesastack-m-pesa-stk-push'); ?></h2>
+        <p><?php esc_html_e('Paste this shortcode into any WordPress Page, Post, or Elementor/Gutenberg Shortcode block:', 'pesastack-m-pesa-stk-push'); ?></p>
         <p><code>[pesastack_mpesa amount="500" title="Pay with M-PESA" account_ref="Invoice-01" button_text="Pay Now" allow_custom_amount="no"]</code></p>
     </div>
     <?php
@@ -238,7 +238,7 @@ function pesastack_wp_render_shortcode($atts) {
             <input type="hidden" name="account_ref" value="<?php echo esc_attr($atts['account_ref']); ?>" />
 
             <div style="margin-bottom:14px;">
-                <label style="display:block;font-size:13px;font-weight:600;color:#1e293b;margin-bottom:6px;"><?php esc_html_e('Amount (KES)', 'pesastack-mpesa-for-wordpress'); ?></label>
+                <label style="display:block;font-size:13px;font-weight:600;color:#1e293b;margin-bottom:6px;"><?php esc_html_e('Amount (KES)', 'pesastack-m-pesa-stk-push'); ?></label>
                 <?php if ($allow_custom) : ?>
                     <input type="number" name="amount" min="1" step="1" value="<?php echo esc_attr($amount_val); ?>" required style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box;" />
                 <?php else : ?>
@@ -248,7 +248,7 @@ function pesastack_wp_render_shortcode($atts) {
             </div>
 
             <div style="margin-bottom:16px;">
-                <label style="display:block;font-size:13px;font-weight:600;color:#1e293b;margin-bottom:6px;"><?php esc_html_e('Safaricom M-PESA Phone Number', 'pesastack-mpesa-for-wordpress'); ?></label>
+                <label style="display:block;font-size:13px;font-weight:600;color:#1e293b;margin-bottom:6px;"><?php esc_html_e('Safaricom M-PESA Phone Number', 'pesastack-m-pesa-stk-push'); ?></label>
                 <input type="tel" name="phone" placeholder="0712345678" required style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box;" />
             </div>
 
@@ -276,12 +276,12 @@ function pesastack_wp_handle_pay() {
     $account_ref = sanitize_text_field($_POST['account_ref'] ?? 'Website Payment');
 
     if (empty($phone)) {
-        wp_send_json(array('rescode' => '1', 'resmsg' => __('Please enter a valid Safaricom phone number (e.g. 0712345678).', 'pesastack-mpesa-for-wordpress')));
+        wp_send_json(array('rescode' => '1', 'resmsg' => __('Please enter a valid Safaricom phone number (e.g. 0712345678).', 'pesastack-m-pesa-stk-push')));
     }
 
     $s = pesastack_wp_get_settings();
     if (empty($s['consumer_key']) || empty($s['consumer_secret']) || empty($s['shortcode']) || empty($s['passkey'])) {
-        wp_send_json(array('rescode' => '1', 'resmsg' => __('M-PESA is not yet configured by the site administrator.', 'pesastack-mpesa-for-wordpress')));
+        wp_send_json(array('rescode' => '1', 'resmsg' => __('M-PESA is not yet configured by the site administrator.', 'pesastack-m-pesa-stk-push')));
     }
 
     $base_url     = ($s['environment'] === 'live') ? 'https://api.safaricom.co.ke' : 'https://sandbox.safaricom.co.ke';
@@ -294,14 +294,14 @@ function pesastack_wp_handle_pay() {
     ));
 
     if (is_wp_error($token_response)) {
-        wp_send_json(array('rescode' => '1', 'resmsg' => __('Failed to connect to Safaricom API: ', 'pesastack-mpesa-for-wordpress') . $token_response->get_error_message()));
+        wp_send_json(array('rescode' => '1', 'resmsg' => __('Failed to connect to Safaricom API: ', 'pesastack-m-pesa-stk-push') . $token_response->get_error_message()));
     }
 
     $token_body   = json_decode(wp_remote_retrieve_body($token_response), true);
     $access_token = $token_body['access_token'] ?? '';
 
     if (!$access_token) {
-        wp_send_json(array('rescode' => '1', 'resmsg' => __('Invalid Safaricom Daraja API credentials.', 'pesastack-mpesa-for-wordpress')));
+        wp_send_json(array('rescode' => '1', 'resmsg' => __('Invalid Safaricom Daraja API credentials.', 'pesastack-m-pesa-stk-push')));
     }
 
     $timestamp = gmdate('YmdHis', time() + 10800); // EAT (UTC+3)
@@ -334,7 +334,7 @@ function pesastack_wp_handle_pay() {
     ));
 
     if (is_wp_error($stk_response)) {
-        wp_send_json(array('rescode' => '1', 'resmsg' => __('Error initiating STK Push: ', 'pesastack-mpesa-for-wordpress') . $stk_response->get_error_message()));
+        wp_send_json(array('rescode' => '1', 'resmsg' => __('Error initiating STK Push: ', 'pesastack-m-pesa-stk-push') . $stk_response->get_error_message()));
     }
 
     $stk_body = json_decode(wp_remote_retrieve_body($stk_response), true);
@@ -363,12 +363,12 @@ function pesastack_wp_handle_pay() {
 
         wp_send_json(array(
             'rescode'     => '0',
-            'resmsg'      => __('Prompt sent! Check your phone and enter your M-PESA PIN.', 'pesastack-mpesa-for-wordpress'),
+            'resmsg'      => __('Prompt sent! Check your phone and enter your M-PESA PIN.', 'pesastack-m-pesa-stk-push'),
             'checkout_id' => $checkout_request_id,
         ));
     }
 
-    $err = $stk_body['errorMessage'] ?? ($stk_body['ResponseDescription'] ?? __('STK Push request failed.', 'pesastack-mpesa-for-wordpress'));
+    $err = $stk_body['errorMessage'] ?? ($stk_body['ResponseDescription'] ?? __('STK Push request failed.', 'pesastack-m-pesa-stk-push'));
     wp_send_json(array('rescode' => '1', 'resmsg' => sanitize_text_field($err)));
 }
 
@@ -480,7 +480,7 @@ function pesastack_wp_handle_scan() {
             'rescode' => 0,
             'status'  => 'completed',
             'receipt' => $trx->mpesa_receipt,
-            'resmsg'  => __('Payment received successfully!', 'pesastack-mpesa-for-wordpress'),
+            'resmsg'  => __('Payment received successfully!', 'pesastack-m-pesa-stk-push'),
         ));
     }
 
@@ -488,14 +488,14 @@ function pesastack_wp_handle_scan() {
         wp_send_json(array(
             'rescode' => 1,
             'status'  => 'failed',
-            'resmsg'  => $trx->resultdesc ?: __('Transaction cancelled or declined.', 'pesastack-mpesa-for-wordpress'),
+            'resmsg'  => $trx->resultdesc ?: __('Transaction cancelled or declined.', 'pesastack-m-pesa-stk-push'),
         ));
     }
 
     wp_send_json(array(
         'rescode' => 2,
         'status'  => 'pending',
-        'resmsg'  => __('Waiting for PIN confirmation on your phone...', 'pesastack-mpesa-for-wordpress'),
+        'resmsg'  => __('Waiting for PIN confirmation on your phone...', 'pesastack-m-pesa-stk-push'),
     ));
 }
 
