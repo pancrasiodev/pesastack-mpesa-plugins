@@ -1,7 +1,7 @@
 ﻿<?php
 /**
  * Plugin Name: PesaStack M-PESA for WooCommerce
- * Plugin URI: https://pesastack.co.ke/
+ * Plugin URI: https://pesastack.co.ke/woocommerce-mpesa-plugin
  * Description: Accept Lipa Na M-PESA STK Push mobile payments seamlessly on WooCommerce with instant callback verification.
  * Version: 2.4.1
  * Author: PesaStack
